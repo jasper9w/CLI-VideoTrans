@@ -115,9 +115,24 @@ for seg in segs:
     print(f"  prompt: {prompt_text[:80]}")
     print(f"  text:   {text[:80]}")
 
-    args = [text, "", handle_file(str(ref_wav)), True, prompt_text, 1.4, False, False]
+    # /generate 常见布局:
+    #  0 text, 1 control, 2 ref_audio, 3 use_prompt_text, 4 prompt_text,
+    #  5 cfg(float), 6 normalize, 7 denoise
+    #  8 起若有更多参：dit_steps(int/slider)、seed(number) —— 不是 user_id 字符串
+    args = [
+        text,
+        "",
+        handle_file(str(ref_wav)),
+        True,
+        prompt_text,
+        float(1.4),
+        False,
+        False,
+    ]
+    if input_count >= 9:
+        args.append(int(16))  # dit / inference steps
     if input_count >= 10:
-        args.extend([16, "codex"])
+        args.append(int(0))  # seed（必须是数字；传字符串会触发 __round__ 报错）
 
     result = client.predict(*args, api_name="/generate")
     result_path = Path(result[0] if isinstance(result, (tuple, list)) else result)
