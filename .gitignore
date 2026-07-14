@@ -5,6 +5,8 @@ __pycache__/
 .env
 data/
 runs/
+workspaces/
+runner.log
 *.tar.bz2
 models/ms_cache/
 
