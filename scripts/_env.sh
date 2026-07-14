@@ -22,7 +22,8 @@ fi
 
 export WORK_DIR
 export MODELS_DIR
-export ENV_FILE="${ENV_FILE:-/Users/wei/works/mycodes/HeTangCut/.env}"
+# 仅使用项目内 .env（默认 <项目根>/.env），不读项目外路径
+export ENV_FILE="${ENV_FILE:-${ROOT}/.env}"
 
 mkdir -p "${WORK_DIR}"
 

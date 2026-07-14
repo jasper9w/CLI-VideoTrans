@@ -9,7 +9,7 @@
 # 环境变量（可选）:
 #   WORK_DIR     工作目录，默认 <项目根>/data
 #   MODELS_DIR   模型目录，默认 <项目根>/models
-#   ENV_FILE     OpenAI 兼容 .env，默认 HeTangCut/.env
+#   ENV_FILE     OpenAI 兼容 .env，默认 <项目根>/.env
 #   VOXCPM_ENDPOINT  克隆 TTS Gradio 地址
 
 set -euo pipefail
@@ -82,7 +82,7 @@ fi
 
 export WORK_DIR
 export MODELS_DIR="${MODELS_DIR:-${ROOT}/models}"
-export ENV_FILE="${ENV_FILE:-/Users/wei/works/mycodes/HeTangCut/.env}"
+export ENV_FILE="${ENV_FILE:-${ROOT}/.env}"
 
 if [[ "${MODELS_DIR}" != /* ]]; then
   MODELS_DIR="${ROOT}/${MODELS_DIR}"

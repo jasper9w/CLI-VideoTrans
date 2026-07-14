@@ -145,13 +145,11 @@ tar -xjf sherpa-onnx-funasr-nano-int8-2025-12-30.tar.bz2 -C models/
 
 ### 4. 配置翻译 API
 
-默认读取（可用 `ENV_FILE` 覆盖）：
+在**项目根目录**放置 `.env`（与 `main.sh` 同级）。脚本**只**从项目内加载，不会读项目外路径。
 
 ```text
-/Users/wei/works/mycodes/HeTangCut/.env
+<项目根>/.env
 ```
-
-内容示例：
 
 ```env
 OPENAI_API_KEY=sk-...
@@ -159,7 +157,8 @@ OPENAI_BASE_URL=https://api.deepseek.com/v1
 OPENAI_MODEL=deepseek-v4-pro
 ```
 
-任意 OpenAI 兼容 Chat Completions 接口即可。
+- `.env` 已加入 `.gitignore`，勿提交密钥  
+- 任意 OpenAI 兼容 Chat Completions 接口即可
 
 ### 5. 配置克隆 TTS（s8）
 
@@ -212,7 +211,7 @@ export MODELS_DIR="$PWD/models"
 - [ ] `import demucs, torch, torchaudio` 无 ABI 报错  
 - [ ] `import sherpa_onnx` 正常（自带/捆绑 onnxruntime）  
 - [ ] `models/silero_vad.onnx` 与 FunASR-nano 目录齐全  
-- [ ] `ENV_FILE` 可访问且 key/base_url/model 正确  
+- [ ] 项目根 `.env` 存在且含 key/base_url/model
 - [ ] `VOXCPM_ENDPOINT` 可连通（s8）  
 - [ ] 下载 YouTube 时网络/代理可用（s1）  
 
@@ -269,7 +268,7 @@ $WORK_DIR/
 |------|------|------|
 | `WORK_DIR` | `<项目>/data` | 工作目录 |
 | `MODELS_DIR` | `<项目>/models` | 模型目录 |
-| `ENV_FILE` | HeTangCut `.env` | LLM 配置 |
+| `ENV_FILE` | `<项目根>/.env` | LLM 配置（默认项目内） |
 | `VOXCPM_ENDPOINT` | 仙宫云 Gradio | 克隆服务 |
 
 ---
