@@ -134,7 +134,21 @@ for seg in segs:
     if input_count >= 10:
         args.append(int(0))  # seed（必须是数字；传字符串会触发 __round__ 报错）
 
-    result = client.predict(*args, api_name="/generate")
+    try:
+        result = client.predict(*args, api_name="/generate")
+    except Exception as exc:
+        msg = str(exc)
+        hint = ""
+        if "Hub" in msg or "snapshot" in msg or "ConnectTimeout" in msg or "10060" in msg:
+            hint = (
+                "\n\n[提示] 这是 VOXCPM 服务端（win.local）访问 HuggingFace 失败，"
+                "不是本流水线参数错误。\n"
+                "请在 Windows 上预先下载/缓存模型，例如：\n"
+                "  set HF_ENDPOINT=https://hf-mirror.com\n"
+                "  或配置代理后再启动 Gradio；\n"
+                "  并确认本地已有模型 snapshot，无需在线拉权重。\n"
+            )
+        raise SystemExit(f"VOXCPM /generate 失败 ({endpoint}): {exc}{hint}") from exc
     result_path = Path(result[0] if isinstance(result, (tuple, list)) else result)
     if not result_path.exists():
         raise SystemExit(f"接口返回路径不存在: {result!r}")
