@@ -226,6 +226,36 @@ export MODELS_DIR="$PWD/models"
 WORK_DIR=./runs/demo ./main.sh ./my_video.mp4
 ```
 
+## 接入 HeTangCut 通用 runner
+
+`runner.py`（HeTangCut 仓库）负责：heartbeat → claim → 调业务脚本 → 上传 `output/`。
+
+本仓库提供两个脚本：
+
+| 脚本 | 作用 |
+|------|------|
+| `start_runner.sh` | 启动 `runner.py` 常驻轮询 |
+| `start.sh` | **每个任务**被 runner 调用，内部执行 `main.sh` |
+
+```bash
+# 1) 项目 .env 里配置 OPENAI_*；也可 export RUNNER_SHARED_TOKEN
+export RUNNER_SHARED_TOKEN=你的token
+export RUNNER_BASE_URL=https://cut.yingshuo.tech/   # 可选，有默认
+
+# 2) 启动 runner（-d 保留 workspaces 便于调试）
+./start_runner.sh -d
+
+# 等价于:
+# RUNNER_START_SCRIPT=$PWD/start.sh \
+# RUNNER_SHARED_TOKEN=... \
+# python3 /path/to/HeTangCut/runner.py -d
+```
+
+任务环境变量（由 runner 注入，`start.sh` 已对接）：
+
+- `PAYLOAD_SOURCE_URL`：视频 URL / 路径  
+- `WORKSPACE_DIR` / `OUTPUT_DIR` / `TASK_ID`  
+- 产物：`OUTPUT_DIR/final.mp4`（runner 会上传 `output/` 下文件）
 ---
 
 ## 工作目录结构
