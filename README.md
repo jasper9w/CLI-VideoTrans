@@ -165,11 +165,11 @@ OPENAI_MODEL=deepseek-v4-pro
 默认：
 
 ```text
-https://5lautoaq9tuj1nws-8808.container.x-gpu.com/
+http://win.local:8808
 ```
 
 ```bash
-export VOXCPM_ENDPOINT="https://你的实例-8808.container.x-gpu.com/"
+export VOXCPM_ENDPOINT="http://win.local:8808"
 ```
 
 需 Gradio 暴露 `/generate`（Ultimate Cloning：译文 + 参考音 + 原文 prompt）。
@@ -269,7 +269,7 @@ $WORK_DIR/
 | `WORK_DIR` | `<项目>/data` | 工作目录 |
 | `MODELS_DIR` | `<项目>/models` | 模型目录 |
 | `ENV_FILE` | `<项目根>/.env` | LLM 配置（默认项目内） |
-| `VOXCPM_ENDPOINT` | 仙宫云 Gradio | 克隆服务 |
+| `VOXCPM_ENDPOINT` | `http://win.local:8808` | 克隆服务 |
 
 ---
 

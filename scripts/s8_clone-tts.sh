@@ -24,7 +24,7 @@ from gradio_client import Client, handle_file
 
 work = Path(os.environ["WORK_DIR"])
 endpoint = os.environ.get(
-    "VOXCPM_ENDPOINT", "https://5lautoaq9tuj1nws-8808.container.x-gpu.com/"
+    "VOXCPM_ENDPOINT", "http://win.local:8808"
 )
 seg_csv = work / "segments" / "segments.csv"
 
