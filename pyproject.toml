@@ -1,0 +1,35 @@
+[project]
+name = "yt-dub-pipeline"
+version = "0.1.0"
+description = "YouTube/本地视频 → 人声分离 → 识别 → 中英互译 → 声纹克隆 → 画面变速合成"
+readme = "README.md"
+# demucs/torch 在 3.13 上常无轮子；固定 3.11–3.12
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  # s1 下载
+  "yt-dlp>=2024.1.0",
+  # s3 人声分离（唯一强依赖 torch 栈的业务模块）
+  "demucs>=4.0.0",
+  # 与 demucs 配套；s3 里 monkeypatch torchaudio.save，版本须与 torch 对齐
+  "torch>=2.2.0,<2.6",
+  "torchaudio>=2.2.0,<2.6",
+  # s5/s6/s8 读写 wav
+  "soundfile>=0.12.0",
+  "numpy>=1.24.0,<2.1",
+  # s5 VAD + s6 ASR（ONNX Runtime，不依赖 torch）
+  # 纯 sherpa-onnx wheel 有时缺 libonnxruntime；需配 sherpa-onnx-core 或完整 wheel
+  "sherpa-onnx==1.13.2",
+  "sherpa-onnx-core==1.13.2",
+  # s7 翻译（若环境有 SOCKS 代理，需要 socksio）
+  "openai>=1.0.0",
+  "httpx[socks]>=0.27.0",
+  "socksio>=1.0.0",
+  # s8 克隆 TTS Gradio 客户端（不依赖 torch）
+  "gradio_client>=1.0.0",
+]
+
+[tool.uv]
+package = false
+
+# 强制 torch / torchaudio 同主版本，避免 ABI 不匹配
+[tool.uv.sources]

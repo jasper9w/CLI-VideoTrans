@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/
+runs/
+*.tar.bz2
+models/ms_cache/
+
+# 大模型权重与测试音频不进 git（部署时 rsync models/）
+models/**/*.onnx
+models/**/*.pt
+models/**/*.bin
+models/**/*.safetensors
+models/**/*.data
+models/**/*.npz
+models/**/*.npz.index
+models/**/*.npz.data-*
+models/**/test_wavs/
